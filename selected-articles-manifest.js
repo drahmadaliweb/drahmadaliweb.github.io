@@ -9,7 +9,7 @@ window.ahmadAliSelectedArticles = [
     "source": {
       "labelBn": "ন্যাশনাল অ্যাসেসিয়েশন ফর এডুকেশন এন্ড রিসার্চ-এর সেমিনারে উপস্থাপিত",
       "labelEn": "Presented at the Seminar of the National Association for Education and Research, Chattogram",
-      "url": ""
+      "url": "https://www.facebook.com/share/v/1CLQ3mAP1n/"
     },
     "bn": {
       "title": "শিক্ষার আধুনিকায়ন ও সুশাসন: প্রেক্ষিত বাংলাদেশ (কী-নোট)",
