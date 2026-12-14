@@ -21,6 +21,24 @@ window.windowOfTimePosts = [
     }
   },
   {
+    "id": "2026-12-14-post-drinking",
+    "date": "2026-12-14",
+    "topic_slug": "fiqh-sharia-contemporary",
+    "source": {
+      "type": "facebook",
+      "label": "Facebook",
+      "url": "https://www.facebook.com/share/p/1ARGw4mxYr/"
+    },
+    "bn": {
+      "title": "পানি পান করার পদ্ধতি, হারাম-ফাতওয়া এবং কিছু অস্বস্তিকর প্রশ্ন!!",
+      "body": "ফেসবুকে কখন যে কোন বিষয় ভাইরাল হয়ে যায়, তার কোনো ঠিকঠিকানা নেই! \nআজ চোখে পড়ল একটি ফাতওয়া, যা বেশ আলোচনায় আসছে—‘বাম হাতে গ্লাস বা বোতল ধরে ডান হাতের তালু দিয়ে ঠেস দিয়ে পানি পান করা হারাম!’\nআমি মুফতি নই; তাই এ বিষয়ে কোনো ফাতওয়া দেওয়ার দুঃসাহস করছি না। তবে বিষয়টি আমাকে ব্যক্তিগতভাবে কিছুটা বিব্রতকর পরিস্থিতিতে ফেলে দিয়েছে।\nপ্রায়ই খাবার গ্রহণের সময় আমাকে মাঝেমাঝে কয়েকবারই পানি পান করতে হয়। এ সময় স্বাভাবিকভাবেই হাতে খাবারের উচ্ছিষ্ট লেগে থাকে। এখন যদি সরাসরি ডান হাত দিয়ে গ্লাস ধরে পানি পান করতে হয়, তাহলে গ্লাসেও যে খাবারের উচ্ছিষ্ট লেগে যাবে—তা তো বলার অপেক্ষা রাখে না। আবার অনেক সময় আমরা একাধিক ব্যক্তি একই টেবিলে বসে খাই; প্রত্যেকের জন্য পৃথক গ্লাসের ব্যবস্থাও সব সময় থাকে না। এমন পরিস্থিতিতে আমার করণীয় কী?\nআরেকটি বিষয় আমাকে আরও ভাবিয়ে তুলেছে। এ প্রসঙ্গে যে আয়াতটি উদ্ধৃত করা হচ্ছে, সেটি অত্যন্ত তাৎপর্যপূর্ণ ও সতর্কতামূলক একটি আয়াত। সেখানে আল্লাহকে ধোঁকা দেওয়ার অপচেষ্টার কথা বলা হয়েছে এবং কাফির-মুনাফিকদের প্রসঙ্গ আলোচিত হয়েছে। \nএখন ওই আয়াতের প্রয়োগ যদি এ ধরনের পানি পানের পদ্ধতির ক্ষেত্রেও বিস্তৃত হয়, তাহলে আমার মতো সাধারণ মানুষের অবস্থা কী দাঁড়াবে, তা ভেবেই কিছুটা উদ্বিগ্ন বোধ করছি!\nধর্মীয় বিধান নিয়ে আলোচনা, মতবিনিময় ও পর্যালোচনা অবশ্যই হওয়া উচিত। তবে কোনো কাজকে স্পষ্টভাবে হারাম সাব্যস্ত করার আগে সংশ্লিষ্ট হাদীসের বক্তব্য ও প্রেক্ষাপট, অনুরূপ আয়াতের তাৎপর্য, ফিকহি ব্যাখ্যা এবং বিধান নির্ণয়ের উসুলি পদ্ধতি বিবেচনায় নেওয়া জরুরি বলে মনে করি।\nসবশেষে একটি প্রশ্ন থেকেই যায়—\nদীর্ঘদিন ধরে শিষ্টাচার ও সামাজিক রীতির অংশ হয়ে ওঠা এবং আলিম-গায়র-আলিম নির্বিশেষে প্রায় সকলের অভ্যাসে পরিণত হওয়া ব্যাখ্যাসাপেক্ষ কোনো কাজ বা আচরণকে হুট করে স্পষ্ট হারাম সাব্যস্ত করার প্রবণতা শুরু হলে তা কি আমাদের ধর্মীয় আলোচনাকে অযথা জটিল করে তুলবে না?! একই সঙ্গে এ ধরনের প্রবণতা কি পরস্পরের মধ্যে বিরোধিতা ও বিতর্কের নতুন নতুন ক্ষেত্র তৈরি করবে না?!"
+    },
+    "en": {
+      "title": "The Manner of Drinking Water, a Fatwa Declaring It Haram, and Some Uncomfortable Questions!!",
+      "body": "One never knows what might suddenly go viral on Facebook or what will become the subject of widespread discussion!\n\nToday, I came across a fatwa that appears to be attracting considerable attention: **“Holding a glass or bottle with the left hand while supporting it with the palm of the right hand when drinking water is haram!”**\n\nI am not a mufti, and therefore I would not presume to issue a fatwa on this matter. Nevertheless, the issue has personally placed me in a somewhat uncomfortable position.\n\nI often need to drink water several times while having a meal. Naturally, food residue remains on my hands during this time. Now, if I am required to hold the glass directly with my right hand, it goes without saying that food residue may also be transferred to the glass. Moreover, quite often, several people sit together at the same table to eat, and separate glasses are not always available for everyone. In such circumstances, what exactly am I supposed to do?\n\nAnother aspect has made me even more thoughtful. The Qur’anic verse being cited in this connection is highly significant and carries a serious warning. It speaks of attempts to deceive Allah and discusses the conduct of disbelievers and hypocrites.\n\nNow, if the application of that verse is extended to include this particular manner of drinking water, I cannot help feeling somewhat apprehensive when I consider what the implications might be for ordinary people like myself!\n\nDiscussion, exchange of views, and critical examination of religious rulings are certainly necessary. However, before declaring an act unequivocally haram, I believe it is essential to consider the relevant Hadith and its context, the significance of related Qur’anic verses, juristic interpretations, and the methodological principles of Islamic jurisprudence (*Usul al-Fiqh*) governing the determination of legal rulings.\n\nUltimately, one question remains:\n\n**If we begin to declare, all of a sudden and in unequivocal terms, that an act or practice—which has long been part of social etiquette and convention, and has become habitual among almost everyone, scholars and non-scholars alike—is haram, even though its religious status may be open to interpretation, will this not unnecessarily complicate our religious discourse? And will such a tendency not create yet more grounds for disagreement, confrontation, and controversy among people?!!**"
+    }
+  },
+  {
     "id": "2026-12-13-post-amar-priyo-nabi",
     "date": "2026-12-13",
     "topic_slug": "miscellaneous-thoughts-self-reflection",
