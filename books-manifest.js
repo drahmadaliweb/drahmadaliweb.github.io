@@ -1837,7 +1837,7 @@ window.ahmadAliBookDetails = [
     "links": [],
     "en": {
       "title": "Modernizing Education and Ensuring Institutional Good Governance",
-      "originalTitle": "",
+      "originalTitle": "শিক্ষার আধুনিকীকরণ ও সুশাসন: প্রেক্ষিত বাংলাদেশ",
       "subtitle": "",
       "summary": "Modernizing education and ensuring institutional good governance are among the key prerequisites for building a high-quality, contemporary, and effective education system. Addressing the existing limitations, structural weaknesses, and management-related challenges of Bangladesh’s current education system requires an integrated vision, effective reforms, and transparent and accountable institutional management.\n\nThis special booklet, published on the occasion of the seminar, brings together a range of important themes, including the concept, nature, and necessity of educational modernization; its interrelationship with institutional good governance; the enhancement of educational quality; the creation of an environment conducive to technology-enabled education and research; teachers’ professional excellence; students’ creativity and moral development; and institutional autonomy, transparency, and accountability. It also places particular emphasis on the need to restructure Bangladesh’s education system in light of international standards, an inclusive approach, and human values.\n\nIt is hoped that this booklet will encourage teachers, researchers, policymakers, and all relevant stakeholders to reflect, exchange views, and undertake constructive initiatives aimed at understanding the realities and challenges of the country’s education system, identifying areas in need of reform, and contributing to the development of a modern, high-quality, and humane education system."
     },
@@ -1864,7 +1864,7 @@ window.ahmadAliBookDetails = [
     "media": {
       "cover": null,
       "preview": null,
-      "pdf": null,
+      "pdf": "media/books/book-modernizing-education/pdf.pdf",
       "audio": []
     }
   },
