@@ -21,6 +21,24 @@ window.windowOfTimePosts = [
     }
   },
   {
+    "id": "2026-12-31-post-yearpass",
+    "date": "2026-12-31",
+    "topic_slug": "personal-experience-life-reflection",
+    "source": {
+      "type": "facebook",
+      "label": "Facebook",
+      "url": "https://www.facebook.com/share/p/1EUrCH4uJY/"
+    },
+    "bn": {
+      "title": "বছর ফুরায়, আয়ু ক্ষয় হয়; লোভেরও নবযৌবন আসে—  জীবনের খাতা থেকে বছর ঝরে পড়ে, আর চাওয়া-পাওয়ার তালিকা ক্রমেই দীর্ঘ হয়!",
+      "body": "আমাদের হায়াত ক্রমেই ফুরিয়ে যাচ্ছে, অথচ আমাদের আত্মোপলব্ধি ও বোধবুদ্ধির যেন তেমন বিকাশ ঘটছে না! \nএকটি বছর যায়, আরেকটি বছর আসে!\nজীবনের খাতা থেকে একটি বছর ঝরে পড়ে; অভিজ্ঞতার ঝুলি সমৃদ্ধ হওয়ার, প্রজ্ঞা ও পরিণতিবোধের বিকাশ ঘটার কথা। \nঅথচ বাস্তবে অনেক সময় দেখা যায়, অভিজ্ঞতার চেয়ে প্রাপ্তির আকাঙ্ক্ষা, প্রজ্ঞার চেয়ে ভোগের বাসনা আর সংযমের চেয়ে লোভ-লালসাই যেন বেশি পুষ্টি লাভ করছে!\nআয়ু যত বাড়ে, সম্পদের প্রতি লোভ আর দীর্ঘজীবন লাভের আকাঙ্ক্ষাও যেন ততই নবযৌবন ফিরে পায়! \nবার্ধক্য শরীরে আসে, কিন্তু লোভের বার্ধক্য আসে না। সময় মানুষকে মৃত্যুর দিকে এগিয়ে নেয়, অথচ মানুষ কখনো কখনো আরও বেশি করে আঁকড়ে ধরে দুনিয়ার মোহ ও প্রাপ্তির হিসাব!\nরাসুলুল্লাহ (সা.)-এর একটি তাৎপর্যপূর্ণ হাদীস আমাদের এই চিরন্তন মানবিক দুর্বলতার কথাই স্মরণ করিয়ে দেয়—\nيَهْرَمُ ابْنُ آدَمَ وَتَشِبُّ مِنْهُ اثْنَتَانِ: الْحِرْصُ عَلَى الْمَالِ، وَالْحِرْصُ عَلَى الْعُمُرِ.\n ‘আদমসন্তান বৃদ্ধ হয়ে যায়, অথচ তার মধ্যে দুটি প্রবৃত্তি ক্রমেই যৌবন লাভ করে—সম্পদের প্রতি লোভ এবং দীর্ঘায়ু লাভের আকাঙ্ক্ষা।’\nহায়! \nজীবনের প্রতিটি বছর আমাদের মৃত্যুর আরও কাছে নিয়ে যাচ্ছে; \nঅথচ আমরা দুনিয়া অর্জনের দৌড়ে ক্রমেই বেশি ব্যস্ত হয়ে পড়ছি। সম্পদ, প্রতিপত্তি ও মানমর্যাদা বৃদ্ধির প্রতিযোগিতায় এতটাই মগ্ন যে, জীবনের প্রকৃত পরিণতি ও নিজের শেষ গন্তব্যের কথাই যেন বিস্মৃত হয়ে যাচ্ছি!  \nবছরান্তে অন্তত একবার নিজেদের কাছে প্রশ্ন রাখা দরকার—\nজীবন থেকে একটি একটি করে বছর ঝরে যাচ্ছে; \nঅথচ আমরা কি অভিজ্ঞতা, মননশীলতা ও প্রজ্ঞায় সমৃদ্ধ হচ্ছি, নাকি দিন দিন কেবল লোভ-লালসা আর প্রাপ্তির আকাঙ্ক্ষার পরিধিই বাড়িয়ে চলেছি!"
+    },
+    "en": {
+      "title": "As the Years Pass, Life Diminishes, Yet Greed Finds a New Lease of Youth!  -As Years Fall Away from the Ledger of Life, the List of Desires and Demands Grows Ever Longer!",
+      "body": "Our days are steadily running out, yet our self-awareness and maturity of understanding do not seem to be developing at the same pace.\n\nOne year passes, and another arrives!\n\nAnother year falls away from the ledger of our lives. One would expect our store of experience to grow richer, our wisdom to deepen, and our sense of maturity to become more refined.\n\nYet, in reality, we often find that the desire for more possessions grows stronger than the pursuit of experience, the craving for pleasure outweighs the cultivation of wisdom, and greed and avarice flourish more vigorously than restraint and self-discipline.\n\nThe longer we live, the more our appetite for wealth and our desire for a longer life seem to regain their youthful vigour!\n\nOld age catches up with the body, but greed never seems to grow old. Time steadily carries us closer to death, yet, paradoxically, we sometimes become even more tightly attached to worldly temptations and the endless pursuit of material gains.\n\nA profound Hadith of the Messenger of Allah (peace and blessings be upon him) reminds us of this enduring weakness in human nature:\n\n**يَهْرَمُ ابْنُ آدَمَ وَتَشِبُّ مِنْهُ اثْنَتَانِ: الْحِرْصُ عَلَى الْمَالِ، وَالْحِرْصُ عَلَى الْعُمُرِ.**\n\n*“The son of Adam grows old, yet two things within him continue to grow younger: his eagerness for wealth and his desire for a long life.”*\n\nAlas!\n\nEvery passing year brings us one step closer to death, yet we become increasingly absorbed in the race to acquire worldly possessions. We are so engrossed in the competition to accumulate wealth, enhance influence, and elevate our social standing that we seem to lose sight of life's ultimate reality and our final destination.\n\nAt the close of each year, we should at least pause and ask ourselves:\n\nOne year after another is slipping away from our lives. But are we becoming richer in experience, depth of thought, and wisdom? Or are we merely expanding, day by day, the boundaries of our greed, worldly cravings, and desire for more?"
+    }
+  },
+  {
     "id": "2026-12-30-post-hadith",
     "date": "2026-12-30",
     "topic_slug": "quran-hadith",
