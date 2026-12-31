@@ -10,8 +10,8 @@ export default {
   "additionalSources": [
     {
       "type": "newspaper",
-      "label": "",
-      "url": "https://www.kalerkantho.com/print-edition/islamic-life/2026/12/29/1786018; https://bangla.daily-sun.com/religion/65237/; https://news24bd.tv/details/311978?;  https://karatoa.com.bd/article/196747; https://www.thenewsofbangladesh.com/religion/news/2833; https://janobani.com/religion/97367; https://www.bd-pratidin.com/islam/2026/12/29/1344933; https://www.banglanews24.com/islam/news/bd/1702722.details; https://www.banglardak.com.bd/news/8491/"
+      "label": "kalerkantho",
+      "url": "https://www.kalerkantho.com/.../islami.../2026/12/29/1786018"
     }
   ],
   "bn": {
