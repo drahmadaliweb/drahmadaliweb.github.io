@@ -1093,3 +1093,13 @@ html[lang="bn"] .selected-article-source-chain{font-family:var(--bangla-sans)}
   color:var(--ink);
   background:#f8f7f2;
 }
+
+/* Featured additional publications — preserve the existing source-chip design. */
+.secondary-source-links{max-width:100%;min-width:0}
+.secondary-source-link{white-space:normal;overflow-wrap:anywhere}
+.secondary-source-link .source-icon{flex-shrink:0}
+.secondary-source-overflow{display:flex;flex:1 1 100%;gap:8px 12px;flex-wrap:wrap;min-width:0;padding-top:3px}
+.secondary-source-overflow[hidden]{display:none!important}
+.secondary-source-toggle{font:inherit;color:var(--forest2);font-weight:700;cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px 9px;white-space:nowrap;min-height:28px}
+.secondary-source-toggle:hover{background:rgba(24,84,68,.07)}
+.secondary-source-toggle:focus-visible{outline:2px solid var(--forest2);outline-offset:2px}

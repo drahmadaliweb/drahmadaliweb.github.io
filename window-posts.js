@@ -110,7 +110,8 @@
   }
 
   function sourceName(src){
-    if(src?.label) return src.label;
+    if(src?.[lang==='bn'?'labelBn':'labelEn']) return src[lang==='bn'?'labelBn':'labelEn'];
+    if(src?.label || src?.labelEn || src?.labelBn) return src.label || src.labelEn || src.labelBn;
     const host=sourceHost(src?.url || '');
     if(isFacebookSource(src)) return 'Facebook';
     return host || copy.source;
@@ -174,10 +175,26 @@
   }
 
 
+  function safeSourceUrl(value){
+    try {
+      const url=new URL(value);
+      return /^https?:$/.test(url.protocol) && !url.username && !url.password && !/\.\.\.|…/.test(decodeURIComponent(url.pathname)) ? url : null;
+    } catch { return null; }
+  }
+
   function additionalSources(post){
-    return Array.isArray(post?.additionalSources)
-      ? post.additionalSources.filter(src=>src&&src.url)
-      : [];
+    const seen=new Set();
+    const primary=safeSourceUrl(post?.source?.url);
+    const key=url=>{const u=new URL(url.href);u.hash='';return u.href;};
+    if(primary) seen.add(key(primary));
+    const sources=(Array.isArray(post?.additionalSources)?post.additionalSources:[]).filter(src=>{
+      const url=safeSourceUrl(src?.url);
+      if(!url || seen.has(key(url))) return false;
+      seen.add(key(url));
+      return true;
+    });
+    const rank=src=>Number.isInteger(src.featuredOrder)&&src.featuredOrder>=1&&src.featuredOrder<=3?src.featuredOrder:Infinity;
+    return sources.sort((a,b)=>{const x=rank(a),y=rank(b);return x===y?0:x<y?-1:1;});
   }
 
   function secondarySourceLink(src,compact=false){
@@ -202,11 +219,31 @@
     if(!sources.length) return null;
     const group=document.createElement('span');
     group.className='secondary-source-links';
-    sources.forEach(src=>{
-      const link=secondarySourceLink(src,compact);
-      if(link)group.appendChild(link);
-    });
-    return group.childElementCount?group:null;
+    // The detail page lists every source; only the archive limits the initial view.
+    const visible=compact?sources.slice(0,3):sources;
+    visible.forEach(src=>group.appendChild(secondarySourceLink(src,compact)));
+    if(compact && sources.length>3){
+      const rest=document.createElement('span');
+      rest.className='secondary-source-overflow';
+      rest.id='extra-publications-'+postId(post,posts.indexOf(post));
+      rest.hidden=true;
+      sources.slice(3).forEach(src=>rest.appendChild(secondarySourceLink(src,true)));
+      const toggle=document.createElement('button');
+      toggle.type='button';
+      toggle.className='secondary-source-toggle';
+      toggle.setAttribute('aria-controls',rest.id);
+      const count=new Intl.NumberFormat(locale).format(sources.length-3);
+      const update=()=>{
+        toggle.setAttribute('aria-expanded',String(!rest.hidden));
+        toggle.textContent=rest.hidden
+          ? (lang==='bn'?`+${count}টি প্রকাশনা ▾`:`+${count} publications ▾`)
+          : (lang==='bn'?'কম দেখুন ▴':'Show less ▴');
+      };
+      toggle.addEventListener('click',()=>{rest.hidden=!rest.hidden;update();});
+      update();
+      group.append(toggle,rest);
+    }
+    return group;
   }
 
   function renderBody(container,body){
@@ -231,7 +268,7 @@
 
   function normalizedSourceType(src){
     const t=String(src?.type||'website').toLowerCase();
-    return ['facebook','newspaper','magazine','blog','website','other'].includes(t)?t:'other';
+    return ['facebook','newspaper','magazine','blog','website','social','academic','institutional','video','other'].includes(t)?t:'other';
   }
 
   function sourceTypes(post){
@@ -239,9 +276,9 @@
     return [...new Set(sources.map(normalizedSourceType))];
   }
   const typeLabels=lang==='bn'?{
-    all:'সব',facebook:'ফেসবুক',newspaper:'সংবাদপত্র',magazine:'সাময়িকী',blog:'ব্লগ',website:'ওয়েবসাইটের লেখা',other:'অন্যান্য'
+    all:'সব',facebook:'ফেসবুক',newspaper:'সংবাদপত্র',magazine:'সাময়িকী',blog:'ব্লগ',website:'ওয়েবসাইটের লেখা',social:'সামাজিক যোগাযোগমাধ্যম',academic:'একাডেমিক প্ল্যাটফর্ম',institutional:'প্রাতিষ্ঠানিক ওয়েবসাইট',video:'ভিডিও',other:'অন্যান্য'
   }:{
-    all:'All',facebook:'Facebook',newspaper:'Newspaper',magazine:'Magazine',blog:'Blog',website:'Website essays',other:'Other'
+    all:'All',facebook:'Facebook',newspaper:'Newspaper',magazine:'Magazine',blog:'Blog',website:'Website essays',social:'Social media',academic:'Academic platform',institutional:'Institutional site',video:'Video',other:'Other'
   };
 
   const archive=document.getElementById('postsArchive');
@@ -260,7 +297,7 @@
       const q=normalizeSearch(searchQuery);
       if(!q) return true;
       const loc=localized(post);
-      const hay=normalizeSearch([loc.title,loc.excerpt,loc.body].filter(Boolean).join(' '));
+      const hay=normalizeSearch([loc.title,loc.excerpt,loc.body,...[post.source,...additionalSources(post)].filter(Boolean).flatMap(src=>[src.label,src.labelEn,src.labelBn,sourceHost(src.url)])].filter(Boolean).join(' '));
       return q.split(/\s+/).filter(Boolean).every(token=>hay.includes(token));
     };
     if(searchInput){

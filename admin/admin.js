@@ -18,40 +18,88 @@ function area(n,l,v='',cls=''){return `<label>${l}<textarea name="${n}" class="$
 function select(n,l,opts,v=''){return `<label>${l}<select name="${n}">${opts.map(([x,y])=>`<option value="${esc(x)}" ${String(x)===String(v)?'selected':''}>${esc(y)}</option>`).join('')}</select></label>`}
 function topics(v){return select('topic_slug','Topic / বিষয়',Object.entries(window.ahmadAliTopicTaxonomy||{}).map(([s,o])=>[s,`${o.bn} — ${o.en}`]),v)}
 function commonId(item){const id=item?.id||idFor(type);return `<fieldset class="fieldset"><legend>Record</legend><label>ID *<input name="id" type="text" value="${esc(id)}" required ${item?.id?'readonly':''}></label><p class="small">ID is the permanent file identifier. It is locked after publishing.</p></fieldset>`}
-/* 2026-10-11 — Multiple source/publication links */
-const extraSourceTypes=[['facebook','Facebook'],['newspaper','Newspaper'],['magazine','Magazine'],['blog','Blog'],['website','Website'],['other','Other']];
+/* Additional publication links — platform-agnostic featured ranking. */
+const extraSourceTypes=[['facebook','Facebook'],['newspaper','Newspaper / news portal'],['magazine','Magazine'],['blog','Blog'],['website','Website'],['social','Social media'],['academic','Academic platform'],['institutional','Institutional website'],['video','Video platform'],['other','Other']];
+const knownPlatforms={
+  'facebook.com':['Facebook','ফেসবুক','facebook'],'fb.com':['Facebook','ফেসবুক','facebook'],'linkedin.com':['LinkedIn','লিংকডইন','social'],'x.com':['X','এক্স','social'],'twitter.com':['X','এক্স','social'],'youtube.com':['YouTube','ইউটিউব','video'],'youtu.be':['YouTube','ইউটিউব','video'],'researchgate.net':['ResearchGate','রিসার্চগেট','academic'],'academia.edu':['Academia.edu','একাডেমিয়া','academic'],'medium.com':['Medium','মিডিয়াম','blog'],'substack.com':['Substack','সাবস্ট্যাক','blog'],
+  'kalerkantho.com':['Kaler Kantho','কালের কণ্ঠ','newspaper'],'daily-sun.com':['Daily Sun','ডেইলি সান','newspaper'],'news24bd.tv':['News24','নিউজ২৪','newspaper'],'karatoa.com.bd':['Karatoa','করতোয়া','newspaper'],'thenewsofbangladesh.com':['The News of Bangladesh','','newspaper'],'janobani.com':['Janobani','জনবাণী','newspaper'],'bd-pratidin.com':['Bangladesh Pratidin','বাংলাদেশ প্রতিদিন','newspaper'],'banglanews24.com':['Banglanews24','বাংলানিউজ২৪','newspaper'],'banglardak.com.bd':['Banglar Dak','বাংলার ডাক','newspaper'],'bhorerdarpan.com':['Bhorer Darpan','ভোরের দর্পণ','newspaper'],'71sangbad.com':['71 Sangbad','৭১ সংবাদ','newspaper'],'andolonerbazardigital.com':['Andoloner Bazar','আন্দোলনের বাজার','newspaper'],'khaborpatuakhali.com':['Khabor Patuakhali','খবর পটুয়াখালী','newspaper'],'northxpress.news':['North Xpress','','newspaper'],'dailydestinybd.com':['Daily Destiny','ডেইলি ডেসটিনি','newspaper'],'sangbadbela.com':['Sangbad Bela','সংবাদ বেলা','newspaper'],'ekusheysangbad.com':['Ekushey Sangbad','একুশে সংবাদ','newspaper'],'khoborsangjog.com':['Khobor Sangjog','খবর সংযোগ','newspaper'],'observerbd.com':['The Daily Observer','দ্য ডেইলি অবজারভার','newspaper'],'cholomansongbad.com':['Choloman Songbad','চলমান সংবাদ','newspaper'],'janaterkantha.com':['Janater Kantha','জনতার কণ্ঠ','newspaper'],'dailygazipur.com':['Daily Gazipur','ডেইলি গাজীপুর','newspaper'],'mukhopotro.com':['Mukhopotro','মুখপত্র','newspaper'],'muktotathya.com':['Muktotathya','মুক্ততথ্য','newspaper']
+};
+function parsePublicationUrl(value){
+  try {
+    const u=new URL(value);
+    if(!/^https?:$/.test(u.protocol)||u.username||u.password||/\.\.\.|…/.test(decodeURIComponent(u.pathname)))return null;
+    return u;
+  }catch{return null}
+}
+function publicationKey(value){
+  const u=parsePublicationUrl(value);
+  if(!u)return '';
+  u.hash='';
+  if(u.search==='?')u.search='';
+  return u.href;
+}
+function detectedPlatform(url){
+  const u=parsePublicationUrl(url);
+  const host=u?.hostname.replace(/^www\./,'')||'';
+  const match=Object.keys(knownPlatforms).find(domain=>host===domain||host.endsWith('.'+domain));
+  const [label,labelBn,type]=knownPlatforms[match]||[host,'','website'];
+  return {url,label,labelBn,type};
+}
 function additionalLinkRow(kind,src={}){
   if(kind==='post'){
-    return `<div class="additional-link-row" data-additional-row="post">
-      <div class="three">
-        ${select('extraSourceType','Source type',extraSourceTypes,src.type||'website')}
-        ${field('extraSourceLabel','Source label',src.label||'')}
-        ${field('extraSourceUrl','URL',src.url||'','url')}
-      </div>
-      <button type="button" class="additional-link-remove" data-additional-remove>Remove</button>
-    </div>`;
+    const types=extraSourceTypes.some(([t])=>t===src.type)||!src.type?extraSourceTypes:[...extraSourceTypes,[src.type,src.type]];
+    return '<div class="additional-link-row" data-additional-row="post">'+
+      '<div class="source-edit-fields">'+
+        select('extraSourceType','Source type',types,src.type||'website')+
+        field('extraSourceLabel','Source name (EN / default)',src.labelEn||src.label||'')+
+        field('extraSourceBn','উৎসের নাম (বাংলা)',src.labelBn||'')+
+        field('extraSourceUrl','Publication URL',src.url||'','url')+
+      '</div><div class="source-row-actions">'+
+        select('extraFeaturedOrder','Highlight position',[['','Not featured'],['1','1 — First'],['2','2 — Second'],['3','3 — Third']],src.featuredOrder||'')+
+        '<button type="button" class="additional-link-remove" data-additional-remove>Remove</button></div>'+
+      '<p class="small source-row-warning" aria-live="polite"></p></div>';
   }
-  return `<div class="additional-link-row" data-additional-row="article">
-    <div class="three">
-      ${field('extraSourceBn','উৎস (বাংলা)',src.labelBn||'')}
-      ${field('extraSourceEn','Source (EN)',src.labelEn||'')}
-      ${field('extraSourceUrl','URL',src.url||'','url')}
-    </div>
-    <button type="button" class="additional-link-remove" data-additional-remove>Remove</button>
-  </div>`;
+  return '<div class="additional-link-row" data-additional-row="article"><div class="three">'+
+      field('extraSourceBn','উৎস (বাংলা)',src.labelBn||'')+
+      field('extraSourceEn','Source (EN)',src.labelEn||'')+
+      field('extraSourceUrl','URL',src.url||'','url')+
+    '</div><button type="button" class="additional-link-remove" data-additional-remove>Remove</button></div>';
 }
 function additionalLinksEditor(kind,sources=[]){
   const rows=(Array.isArray(sources)?sources:[]).map(src=>additionalLinkRow(kind,src)).join('');
   const note=kind==='post'
-    ? 'The primary source above remains first. Additional links are shown as source logos/icons beside it.'
+    ? 'Choose up to three highlight positions. Remaining slots are filled in list order; extra links expand on the public archive.'
     : 'The primary source above remains first. Additional sources are shown as text links after it.';
-  return `<div class="additional-links-editor">
-    <div class="additional-links-head">
-      <div><strong>Additional publication links</strong><p class="small">${note}</p></div>
-      <button type="button" data-additional-add="${kind}">+ Add another link</button>
-    </div>
-    <div class="additional-links-rows" data-additional-rows="${kind}">${rows}</div>
-  </div>`;
+  return '<div class="additional-links-editor"><div class="additional-links-head"><div><strong>Additional publication links</strong><p class="small">'+note+'</p></div>'+
+    '<button type="button" data-additional-add="'+kind+'">+ Add another link</button></div>'+
+    (kind==='post'?'<details class="source-bulk"><summary>Bulk add publication URLs</summary><label>Paste one URL per line (plain links or Markdown links)<textarea data-source-bulk placeholder="https://example.com/article"></textarea></label><button type="button" data-bulk-add>Add URLs</button><p class="small" data-bulk-status role="status"></p></details><div class="source-preview"><strong>Archive preview</strong><div data-source-preview></div></div>':'')+
+    '<div class="additional-links-rows" data-additional-rows="'+kind+'">'+rows+'</div></div>';
+}
+function postSourceRows(form){return [...form.querySelectorAll('[data-additional-row="post"]')]}
+function rowValue(row,name){return row.querySelector('[name="'+name+'"]')?.value?.trim()||''}
+function refreshSourcePreview(form){
+  const preview=form.querySelector('[data-source-preview]');
+  if(!preview)return;
+  const primary=form.querySelector('[name="sourceUrl"]')?.value||'';
+  const seen=new Set([publicationKey(primary)].filter(Boolean));
+  const sources=[];
+  for(const row of postSourceRows(form)){
+    const url=rowValue(row,'extraSourceUrl'),key=publicationKey(url);
+    const label=rowValue(row,'extraSourceLabel')||rowValue(row,'extraSourceBn')||detectedPlatform(url).label;
+    const rank=Number(rowValue(row,'extraFeaturedOrder'))||Infinity;
+    const warning=row.querySelector('.source-row-warning');
+    warning.textContent=!url?'':!key?'Invalid or truncated URL. Enter a complete HTTP(S) link.':seen.has(key)?'Duplicate publication URL. Remove or correct it.':'';
+    if(key&&!seen.has(key)){sources.push({label,rank});seen.add(key)}
+  }
+  sources.sort((a,b)=>a.rank===b.rank?0:a.rank<b.rank?-1:1);
+  preview.replaceChildren();
+  const chip=(label,primary=false)=>{
+    const span=document.createElement('span');span.className='source-preview-chip'+(primary?' primary-source-preview':'');span.textContent=label;preview.append(span);
+  };
+  const name=form.querySelector('[name="sourceLabel"]')?.value;
+  if(name||primary)chip(name||detectedPlatform(primary).label,true);
+  sources.slice(0,3).forEach(src=>chip(src.label));
+  if(sources.length>3)chip('+'+(sources.length-3)+' publications');
 }
 function bindAdditionalLinks(){
   const form=$('#contentForm');
@@ -59,20 +107,59 @@ function bindAdditionalLinks(){
     const add=e.target.closest('[data-additional-add]');
     if(add){
       const kind=add.dataset.additionalAdd;
-      const host=form.querySelector(`[data-additional-rows="${kind}"]`);
+      const host=form.querySelector('[data-additional-rows="'+kind+'"]');
       if(host)host.insertAdjacentHTML('beforeend',additionalLinkRow(kind,{}));
-      return;
     }
     const remove=e.target.closest('[data-additional-remove]');
     if(remove)remove.closest('[data-additional-row]')?.remove();
+    if(e.target.closest('[data-bulk-add]')){
+      const input=form.querySelector('[data-source-bulk]');
+      const host=form.querySelector('[data-additional-rows="post"]');
+      const status=form.querySelector('[data-bulk-status]');
+      const seen=new Set([publicationKey(form.querySelector('[name="sourceUrl"]')?.value),...postSourceRows(form).map(row=>publicationKey(rowValue(row,'extraSourceUrl')))].filter(Boolean));
+      const urls=(input.value.match(/https?:\/\/[^\s<>\[\]")]+/gi)||[]).map(x=>x.replace(/[?,.;]+$/,''));
+      let added=0,duplicates=0,invalid=[];
+      for(const url of urls){
+        const key=publicationKey(url);
+        if(!key){invalid.push(url);continue}
+        if(seen.has(key)){duplicates++;continue}
+        seen.add(key);host.insertAdjacentHTML('beforeend',additionalLinkRow('post',detectedPlatform(url)));added++;
+      }
+      status.textContent=added+' added; '+duplicates+' duplicates skipped; '+invalid.length+' invalid URLs.'+(urls.length?'':' No URLs found.');
+      if(urls.length)input.value=invalid.join('\n');
+    }
+    refreshSourcePreview(form);
   };
+  form.onchange=e=>{
+    if(e.target.name==='extraFeaturedOrder'&&e.target.value){
+      // A position is unique. Reassigning a position clears its previous owner.
+      postSourceRows(form).forEach(row=>{
+        const other=row.querySelector('[name="extraFeaturedOrder"]');
+        if(other!==e.target&&other.value===e.target.value)other.value='';
+      });
+    }
+    refreshSourcePreview(form);
+  };
+  form.oninput=()=>refreshSourcePreview(form);
+  refreshSourcePreview(form);
 }
 function collectAdditionalSources(kind){
-  return [...$('#contentForm').querySelectorAll(`[data-additional-row="${kind}"]`)].map(row=>{
-    const get=name=>row.querySelector(`[name="${name}"]`)?.value?.trim?.()||'';
-    if(kind==='post')return {type:get('extraSourceType')||'website',label:get('extraSourceLabel'),url:get('extraSourceUrl')};
-    return {labelBn:get('extraSourceBn'),labelEn:get('extraSourceEn'),url:get('extraSourceUrl')};
-  }).filter(src=>src.url);
+  const form=$('#contentForm');
+  if(kind!=='post')return [...form.querySelectorAll('[data-additional-row="article"]')].map(row=>({labelBn:rowValue(row,'extraSourceBn'),labelEn:rowValue(row,'extraSourceEn'),url:rowValue(row,'extraSourceUrl')})).filter(src=>src.url);
+  const seen=new Set([publicationKey(form.querySelector('[name="sourceUrl"]')?.value)].filter(Boolean));
+  const ranks=new Set();
+  const out=[];
+  for(const row of postSourceRows(form)){
+    const url=rowValue(row,'extraSourceUrl'),label=rowValue(row,'extraSourceLabel'),labelBn=rowValue(row,'extraSourceBn'),rank=Number(rowValue(row,'extraFeaturedOrder'));
+    if(!url&&!label&&!labelBn&&!rank)continue;
+    const key=publicationKey(url);
+    if(!key)throw new Error('Enter a complete HTTP(S) URL for '+(label||labelBn||'each additional publication')+'.');
+    if(seen.has(key))throw new Error('Duplicate publication URL: '+url);
+    if(rank&&(![1,2,3].includes(rank)||ranks.has(rank)))throw new Error('Each highlight position must be unique (1–3).');
+    seen.add(key);if(rank)ranks.add(rank);
+    out.push({type:rowValue(row,'extraSourceType')||'website',label:label||detectedPlatform(url).label,...(labelBn?{labelBn}:{}),url,...(rank?{featuredOrder:rank}:{})});
+  }
+  return out;
 }
 
 function bookForm(b={}){const m=b.meta||{},e=b.en||{},n=b.bn||{},media=b.media||{},pub=(b.links||[]).find(x=>/^publisher/i.test(x.label||''));return commonId(b)+`<fieldset class="fieldset"><legend>Book status</legend><div class="three">${select('status','Status',[['published','Published'],['thesis','Thesis / Dissertation'],['forthcoming','Forthcoming']],b.status||'published')}${field('category','Category',b.category||'')}${select('series','Series',[['','None'],['bidat','Bid‘ah'],['usulul-iman','Usul al-Iman'],['zubdatul-bayan','Zubdat al-Bayan']],b.series||'')}</div></fieldset><fieldset class="fieldset"><legend>বাংলা</legend>${field('bn_title','শিরোনাম',n.title||'','text',true)}${field('bn_coverTitle','প্রচ্ছদে প্রদর্শিত শিরোনাম (ঐচ্ছিক)',n.coverTitle||'')}${field('bn_subtitle','উপশিরোনাম',n.subtitle||'')}${area('bn_summary','বই পরিচিতি / সারসংক্ষেপ',n.summary||'')}</fieldset><fieldset class="fieldset"><legend>English</legend>${field('en_title','Title',e.title||'','text',true)}${field('en_coverTitle','Cover title (optional)',e.coverTitle||'')}${field('en_original','Original / alternate title',e.originalTitle||n.title||'')}${field('en_subtitle','Subtitle',e.subtitle||'')}${area('en_summary','Description / Summary',e.summary||'')}</fieldset><fieldset class="fieldset"><legend>Thesis / dissertation details</legend><p class="small">Use these fields for a thesis or dissertation; leave them blank for ordinary books.</p><div class="two">${field('workType','Type',m.workType||'')}${field('workTypeBn','ধরন',m.workTypeBn||'')}${field('institution','Institution',m.institution||'')}${field('institutionBn','প্রতিষ্ঠান',m.institutionBn||'')}${field('degreeYear','Degree year',m.degreeYear||'')}</div></fieldset><fieldset class="fieldset"><legend>Publication details</legend><div class="two">${field('publisher','Publisher',m.publisher||'')}${field('publisherBn','প্রকাশক',m.publisherBn||'')}${field('publicationYear','Publication year',m.publicationYear||'')}${field('isbn','ISBN',m.isbn||'')}${field('edition','Edition',m.edition||'')}${field('editionBn','সংস্করণ',m.editionBn||'')}${field('pages','Pages',m.pages||'')}${field('binding','Binding',m.binding||'')}${field('bindingBn','বাঁধাই',m.bindingBn||'')}${field('country','Country',m.country||'')}${field('countryBn','দেশ',m.countryBn||'')}${field('language','Language',m.language||'')}${field('languageBn','ভাষা',m.languageBn||'')}</div></fieldset><fieldset class="fieldset"><legend>Links & media</legend>${field('rokomariUrl','Rokomari URL',b.rokomariUrl||'','url')}${field('publisherUrl','Publisher URL',pub?.url||'','url')}${field('preview','Preview URL',media.preview||'','url')}${field('pdfUrl','Existing PDF URL/path',media.pdf||'')}${field('audioUrl','Audiobook URL/path',media.audio?.[0]?.url||'')}${field('audioTitle','Audiobook title',media.audio?.[0]?.title||'')}<div class="two">${field('coverFile','Upload/replace cover','','file')}${field('pdfFile','Upload small PDF (max 6 MB)','','file')}</div><p class="small">Large PDFs should be hosted externally and pasted into the PDF URL field.</p></fieldset>`}
