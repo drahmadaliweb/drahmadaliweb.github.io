@@ -11,7 +11,8 @@ export default {
     {
       "type": "newspaper",
       "label": "kalerkantho",
-      "url": "https://www.kalerkantho.com/.../islami.../2026/12/29/1786018"
+      "url": "https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.kalerkantho.com%2F...%2Fislami...%2F2026%2F12%2F29%2F1786018%3Ffbclid%3DIwZXh0bgNhZW0CMTAAcGRvZgVicmlkETFtRjUwVkk1WFJ3TFpKSmlXc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABH_5Th1hLUYxIV28dY-6hVsEUYaZPp-vDsi9JTwT7eyREEdA62dstZ9phAQyr_aem_lRCX72D-slLfbXZTZQt3xw&h=AUBCdoZqhDKlp7akRsyfhoxMymn7xUiAmNZGqa8zggVKv8qFYekHyaKHBukz4YCMbtIfOEWu5RXNlvMwCKk7GBOddm5MD-i2eBG7I-YWScMccQYUyytUYFdQ2nUSmn-el2Q2kDP5PknHV1Vwwr8fwQ&__tn__=-UK-R&c[0]=AUCyu9jt9nHBzV3kI2ennpJgXtsrM1Y2QkKUZGyW3L6uHaDNaHCdfooLzesgx9ZoOJzXgOFKBvbyC9QPHQltY7cWzJwLCogyTnGTczumuarvn-18TEDX4arGZ7W4_IUuO8CctWeMghl5cK35ospuOhw-d82Z11xFN0-a0Z3t6itPhQFgyL2K3bxEd6RfGY0XJ4zHIZIc9OtpGbW0HCgtYsRSlQ",
+      "featuredOrder": 1
     }
   ],
   "bn": {
