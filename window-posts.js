@@ -219,29 +219,46 @@
     if(!sources.length) return null;
     const group=document.createElement('span');
     group.className='secondary-source-links';
-    // The detail page lists every source; only the archive limits the initial view.
-    const visible=compact?sources.slice(0,3):sources;
-    visible.forEach(src=>group.appendChild(secondarySourceLink(src,compact)));
-    if(compact && sources.length>3){
-      const rest=document.createElement('span');
-      rest.className='secondary-source-overflow';
-      rest.id='extra-publications-'+postId(post,posts.indexOf(post));
-      rest.hidden=true;
-      sources.slice(3).forEach(src=>rest.appendChild(secondarySourceLink(src,true)));
-      const toggle=document.createElement('button');
-      toggle.type='button';
-      toggle.className='secondary-source-toggle';
-      toggle.setAttribute('aria-controls',rest.id);
-      const count=new Intl.NumberFormat(locale).format(sources.length-3);
-      const update=()=>{
-        toggle.setAttribute('aria-expanded',String(!rest.hidden));
-        toggle.textContent=rest.hidden
-          ? (lang==='bn'?`+${count}টি প্রকাশনা ▾`:`+${count} publications ▾`)
-          : (lang==='bn'?'কম দেখুন ▴':'Show less ▴');
-      };
-      toggle.addEventListener('click',()=>{rest.hidden=!rest.hidden;update();});
-      update();
-      group.append(toggle,rest);
+    // Detail pages retain the complete source list.
+    if(!compact){
+      sources.forEach(src=>group.appendChild(secondarySourceLink(src,false)));
+      return group;
+    }
+    const categories=new Map();
+    for(const src of sources){
+      const type=normalizedSourceType(src);
+      if(!categories.has(type))categories.set(type,[]);
+      categories.get(type).push(src);
+    }
+    for(const [type,items] of categories){
+      const category=document.createElement('span');
+      category.className='secondary-source-category';
+      // The primary source counts towards its own category's three-link limit.
+      const limit=post.source?.url && normalizedSourceType(post.source)===type ? 2 : 3;
+      items.slice(0,limit).forEach(src=>category.appendChild(secondarySourceLink(src,true)));
+      if(items.length>limit){
+        const rest=document.createElement('span');
+        rest.className='secondary-source-overflow';
+        rest.id='extra-publications-'+postId(post,posts.indexOf(post))+'-'+type;
+        rest.hidden=true;
+        items.slice(limit).forEach(src=>rest.appendChild(secondarySourceLink(src,true)));
+        const toggle=document.createElement('button');
+        toggle.type='button';
+        toggle.className='secondary-source-toggle';
+        toggle.setAttribute('aria-controls',rest.id);
+        const count=new Intl.NumberFormat(locale).format(items.length-limit);
+        const label=typeLabels[type]||typeLabels.other;
+        const update=()=>{
+          toggle.setAttribute('aria-expanded',String(!rest.hidden));
+          toggle.textContent=rest.hidden
+            ? (lang==='bn'? `+${count} ${label} ▾` : `+${count} ${label} ▾`)
+            : (lang==='bn'?`${label}: কম দেখুন ▴`:`${label}: Show less ▴`);
+        };
+        toggle.addEventListener('click',()=>{rest.hidden=!rest.hidden;update();});
+        update();
+        category.append(toggle,rest);
+      }
+      group.appendChild(category);
     }
     return group;
   }
@@ -272,7 +289,7 @@
   }
 
   function sourceTypes(post){
-    const sources=[post?.source,...additionalSources(post)].filter(Boolean);
+    const sources=[post?.source,...(Array.isArray(post?.additionalSources)?post.additionalSources:[])].filter(Boolean);
     return [...new Set(sources.map(normalizedSourceType))];
   }
   const typeLabels=lang==='bn'?{

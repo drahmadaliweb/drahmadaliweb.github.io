@@ -1103,3 +1103,6 @@ html[lang="bn"] .selected-article-source-chain{font-family:var(--bangla-sans)}
 .secondary-source-toggle{font:inherit;color:var(--forest2);font-weight:700;cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px 9px;white-space:nowrap;min-height:28px}
 .secondary-source-toggle:hover{background:rgba(24,84,68,.07)}
 .secondary-source-toggle:focus-visible{outline:2px solid var(--forest2);outline-offset:2px}
+
+/* Independent publication categories and expansion. */
+.secondary-source-category{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px 10px;max-width:100%;min-width:0}

@@ -55,7 +55,7 @@ function additionalLinkRow(kind,src={}){
         field('extraSourceBn','উৎসের নাম (বাংলা)',src.labelBn||'')+
         field('extraSourceUrl','Publication URL',src.url||'','url')+
       '</div><div class="source-row-actions">'+
-        select('extraFeaturedOrder','Highlight position',[['','Not featured'],['1','1 — First'],['2','2 — Second'],['3','3 — Third']],src.featuredOrder||'')+
+        '<input type="hidden" name="extraFeaturedOrder" value="'+esc(src.featuredOrder||'')+'">'+
         '<button type="button" class="additional-link-remove" data-additional-remove>Remove</button></div>'+
       '<p class="small source-row-warning" aria-live="polite"></p></div>';
   }
@@ -68,38 +68,23 @@ function additionalLinkRow(kind,src={}){
 function additionalLinksEditor(kind,sources=[]){
   const rows=(Array.isArray(sources)?sources:[]).map(src=>additionalLinkRow(kind,src)).join('');
   const note=kind==='post'
-    ? 'Choose up to three highlight positions. Remaining slots are filled in list order; extra links expand on the public archive.'
+    ? 'Add publication links individually and choose their source type. The archive displays up to three sources per category; the rest can be expanded.'
     : 'The primary source above remains first. Additional sources are shown as text links after it.';
   return '<div class="additional-links-editor"><div class="additional-links-head"><div><strong>Additional publication links</strong><p class="small">'+note+'</p></div>'+
     '<button type="button" data-additional-add="'+kind+'">+ Add another link</button></div>'+
-    (kind==='post'?'<details class="source-bulk"><summary>Bulk add publication URLs</summary><label>Paste one URL per line (plain links or Markdown links)<textarea data-source-bulk placeholder="https://example.com/article"></textarea></label><button type="button" data-bulk-add>Add URLs</button><p class="small" data-bulk-status role="status"></p></details><div class="source-preview"><strong>Archive preview</strong><div data-source-preview></div></div>':'')+
     '<div class="additional-links-rows" data-additional-rows="'+kind+'">'+rows+'</div></div>';
 }
 function postSourceRows(form){return [...form.querySelectorAll('[data-additional-row="post"]')]}
 function rowValue(row,name){return row.querySelector('[name="'+name+'"]')?.value?.trim()||''}
-function refreshSourcePreview(form){
-  const preview=form.querySelector('[data-source-preview]');
-  if(!preview)return;
+function refreshSourceWarnings(form){
   const primary=form.querySelector('[name="sourceUrl"]')?.value||'';
   const seen=new Set([publicationKey(primary)].filter(Boolean));
-  const sources=[];
   for(const row of postSourceRows(form)){
     const url=rowValue(row,'extraSourceUrl'),key=publicationKey(url);
-    const label=rowValue(row,'extraSourceLabel')||rowValue(row,'extraSourceBn')||detectedPlatform(url).label;
-    const rank=Number(rowValue(row,'extraFeaturedOrder'))||Infinity;
     const warning=row.querySelector('.source-row-warning');
     warning.textContent=!url?'':!key?'Invalid or truncated URL. Enter a complete HTTP(S) link.':seen.has(key)?'Duplicate publication URL. Remove or correct it.':'';
-    if(key&&!seen.has(key)){sources.push({label,rank});seen.add(key)}
+    if(key)seen.add(key);
   }
-  sources.sort((a,b)=>a.rank===b.rank?0:a.rank<b.rank?-1:1);
-  preview.replaceChildren();
-  const chip=(label,primary=false)=>{
-    const span=document.createElement('span');span.className='source-preview-chip'+(primary?' primary-source-preview':'');span.textContent=label;preview.append(span);
-  };
-  const name=form.querySelector('[name="sourceLabel"]')?.value;
-  if(name||primary)chip(name||detectedPlatform(primary).label,true);
-  sources.slice(0,3).forEach(src=>chip(src.label));
-  if(sources.length>3)chip('+'+(sources.length-3)+' publications');
 }
 function bindAdditionalLinks(){
   const form=$('#contentForm');
@@ -112,36 +97,11 @@ function bindAdditionalLinks(){
     }
     const remove=e.target.closest('[data-additional-remove]');
     if(remove)remove.closest('[data-additional-row]')?.remove();
-    if(e.target.closest('[data-bulk-add]')){
-      const input=form.querySelector('[data-source-bulk]');
-      const host=form.querySelector('[data-additional-rows="post"]');
-      const status=form.querySelector('[data-bulk-status]');
-      const seen=new Set([publicationKey(form.querySelector('[name="sourceUrl"]')?.value),...postSourceRows(form).map(row=>publicationKey(rowValue(row,'extraSourceUrl')))].filter(Boolean));
-      const urls=(input.value.match(/https?:\/\/[^\s<>\[\]")]+/gi)||[]).map(x=>x.replace(/[?,.;]+$/,''));
-      let added=0,duplicates=0,invalid=[];
-      for(const url of urls){
-        const key=publicationKey(url);
-        if(!key){invalid.push(url);continue}
-        if(seen.has(key)){duplicates++;continue}
-        seen.add(key);host.insertAdjacentHTML('beforeend',additionalLinkRow('post',detectedPlatform(url)));added++;
-      }
-      status.textContent=added+' added; '+duplicates+' duplicates skipped; '+invalid.length+' invalid URLs.'+(urls.length?'':' No URLs found.');
-      if(urls.length)input.value=invalid.join('\n');
-    }
-    refreshSourcePreview(form);
+    refreshSourceWarnings(form);
   };
-  form.onchange=e=>{
-    if(e.target.name==='extraFeaturedOrder'&&e.target.value){
-      // A position is unique. Reassigning a position clears its previous owner.
-      postSourceRows(form).forEach(row=>{
-        const other=row.querySelector('[name="extraFeaturedOrder"]');
-        if(other!==e.target&&other.value===e.target.value)other.value='';
-      });
-    }
-    refreshSourcePreview(form);
-  };
-  form.oninput=()=>refreshSourcePreview(form);
-  refreshSourcePreview(form);
+  form.onchange=()=>refreshSourceWarnings(form);
+  form.oninput=()=>refreshSourceWarnings(form);
+  refreshSourceWarnings(form);
 }
 function collectAdditionalSources(kind){
   const form=$('#contentForm');

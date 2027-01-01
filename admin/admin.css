@@ -18,11 +18,4 @@
 .source-row-actions button{flex:0 0 auto;margin:0}
 .source-row-warning{margin:6px 0 0;color:var(--red)}
 .source-row-warning:empty{display:none}
-.source-bulk,.source-preview{margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff}
-.source-bulk summary{font-weight:700;color:var(--g);cursor:pointer}
-.source-bulk[open] summary{margin-bottom:10px}
-.source-bulk button{margin-top:8px}
-.source-preview>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.source-preview-chip{border:1px solid var(--line);border-radius:20px;padding:4px 8px;font-size:12px;overflow-wrap:anywhere;max-width:100%}
-.primary-source-preview{background:var(--g);color:white;border-color:var(--g)}
 @media(max-width:520px){.source-edit-fields{grid-template-columns:1fr}}
