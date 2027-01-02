@@ -1862,7 +1862,7 @@ window.ahmadAliBookDetails = [
       "languageBn": "বাংলা"
     },
     "media": {
-      "cover": null,
+      "cover": "media/books/book-modernizing-education/cover.jpeg",
       "preview": null,
       "pdf": "media/books/book-modernizing-education/pdf.pdf",
       "audio": []
