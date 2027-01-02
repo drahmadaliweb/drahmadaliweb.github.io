@@ -855,7 +855,7 @@ window.ahmadAliBookDetails = [
     "media": {
       "cover": "media/books/jongibader-utthan-bonam-islamer-shashwoto-shikkha/cover.pdf",
       "preview": null,
-      "pdf": null,
+      "pdf": "https://drive.google.com/file/d/1p_5CBGKKzfuqH50airUgJQtS_WionhIG/view?usp=sharing",
       "audio": []
     }
   },
