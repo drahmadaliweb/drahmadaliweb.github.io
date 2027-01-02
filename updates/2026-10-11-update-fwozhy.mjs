@@ -1,13 +1,13 @@
 export default {
   "id": "2026-10-11-update-fwozhy",
-  "date": "2026-10-11",
-  "href": "reader-reviews.html",
+  "date": "2027-02-01",
+  "href": "The Complete and Detailed Text of the Booklet",
   "en": {
-    "title": "Reader Reviews page is now available.",
-    "summary": "Share your reviews, reflections, and thoughts on Dr. Ahmad Ali’s books, research, and writings through the Reader Reviews page."
+    "title": "Modernisation and Good Governance in Education: The Context of Bangladesh",
+    "summary": "True modernisation of education is not merely about keeping pace with the changing times; rather, it is about shaping the future through the harmonious integration of knowledge, skills, ethics, and good governance. May this booklet serve as a source of inspiration for thought and action towards the positive transformation of Bangladesh’s education system.."
   },
   "bn": {
-    "title": "পাঠকের ভাবনা পেজ এখন উন্মুক্ত।",
-    "summary": "ড. আহমদ আলীর গ্রন্থ, গবেষণা ও লেখালেখি সম্পর্কে আপনার রিভিউ, প্রতিক্রিয়া ও ভাবনা পাঠকের ভাবনা পেজে শেয়ার করুন।"
+    "title": "শিক্ষার আধুনিকীকরণ ও সুশাসন: প্রেক্ষিত বাংলাদেশ",
+    "summary": "শিক্ষার প্রকৃত আধুনিকীকরণ মানে কেবল সময়ের সঙ্গে তাল মেলানো নয়, বরং জ্ঞান, দক্ষতা, নৈতিকতা ও সুশাসনের সমন্বয়ে ভবিষ্যৎ নির্মাণ। বুকলেটটি বাংলাদেশের শিক্ষাব্যবস্থার ইতিবাচক রূপান্তরে চিন্তা ও কর্মপ্রেরণার উৎস হয়ে উঠুক।"
   }
 };
