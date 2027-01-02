@@ -36,7 +36,7 @@ export default {
   "media": {
     "cover": "media/books/book-45172/cover.jpg",
     "preview": null,
-    "pdf": null,
+    "pdf": "https://drive.google.com/file/d/1wma_VHGErTer8XPGWmrUVOKqnmv6v2sc/view?usp=sharing",
     "audio": []
   }
 };
