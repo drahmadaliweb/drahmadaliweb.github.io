@@ -83,3 +83,21 @@ Because the admin writes directly to GitHub, always run this before making local
 ```bash
 git pull --rebase origin main
 ```
+
+## Review moderation
+
+The admin sidebar now has Pending reviews and Published reviews. These read and update
+the existing Supabase `book_reviews` table through the authenticated `site-admin`
+Edge Function. Approve and Publish sets the selected row's `approved` flag;
+Unpublish sets it to false; Delete permanently removes only the selected row.
+Review originals, translation consent, IDs, creation timestamps, and the automatically
+maintained duplicate flag are preserved and displayed read-only where applicable.
+Reviewer emails are private to the admin interface and are not written to GitHub.
+No database migration or new secrets are required. Redeploy `site-admin` before
+deploying the new admin frontend. Public book review visibility uses the existing
+approved-review RPC; the Reader Reviews page retains its 40-word display rule.
+
+Run the mocked API regression tests with Node.js 22.18+ (or Node.js 24):
+```bash
+node --test tests/review-admin.test.mjs
+```
